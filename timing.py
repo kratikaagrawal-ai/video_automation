@@ -43,7 +43,7 @@ def bounds_from_words(audio, word_times: dict, n: int) -> list[tuple[float, floa
     return [(edges[i], edges[i + 1]) for i in range(n)]
 
 
-def scene_bounds(audio, narrations: list[str], word_times: dict | None = None) -> list[tuple[float, float]]:
+def _scene_bounds_raw(audio, narrations: list[str], word_times: dict | None = None) -> list[tuple[float, float]]:
     if word_times:
         exact = bounds_from_words(audio, word_times, len(narrations))
         if exact:
@@ -66,3 +66,16 @@ def scene_bounds(audio, narrations: list[str], word_times: dict | None = None) -
         last = cut
     edges = [0.0] + cuts + [d]
     return [(edges[i], edges[i + 1]) for i in range(n)]
+
+
+LEAD = 0.18  # the next picture appears just before its first word, the way a human editor cuts: flows, no late/abrupt change
+
+
+def scene_bounds(audio, narrations: list[str], word_times: dict | None = None) -> list[tuple[float, float]]:
+    b = _scene_bounds_raw(audio, narrations, word_times)
+    if len(b) < 2:
+        return b
+    edges = [b[0][0]] + [e[0] - LEAD for e in b[1:]] + [b[-1][1]]
+    if any(edges[i + 1] - edges[i] < 1.0 for i in range(len(b))):
+        return b
+    return [(edges[i], edges[i + 1]) for i in range(len(b))]

@@ -101,3 +101,14 @@ Watch the output once before posting. Logs: logs/daily_DATE.log
 
 ## Interactive start
     python start.py          # asks "Which day is today?", searches Chrome/YouTube + news, avoids repeating earlier days
+
+## Voice from ElevenLabs Producer (browser, your logged-in account)
+The API voice is not as good as Producer, so `run_daily.py` / `start.py` now make the voice through the browser:
+`voice_producer.py` pastes the script (hook tags, pauses, "Devi" voice on Eleven v4) into Producer, waits for the audio,
+downloads it as `my_voice.mp3` in the video folder, and the video is built around it.
+
+    python voice_producer.py --login                 # once: log in to ElevenLabs in the window that opens
+    python voice_producer.py output/<date>/<type>    # voice only, for an existing script.json
+
+Producer uses ElevenLabs credits (about 2,000 per voice). If the account is out of credits it stops and falls back to the API
+voice with a note in the report; it never pays or upgrades. `VOICE_SOURCE=api` in `.env` turns the browser step off.

@@ -51,3 +51,6 @@ sed*
 .DS_Store
 .idea/
 .vscode/
+
+# ElevenLabs browser profile (login cookies) - never commit
+.eleven_profile/

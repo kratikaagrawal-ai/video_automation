@@ -200,6 +200,8 @@ def prepare_redo(folder, mode: str) -> None:
     shutil.copytree(folder, folder.with_name(f"{folder.name}_{stamp}"), ignore=shutil.ignore_patterns("frames"))
     voice_files = ["voice.mp3", "voice.wav", "voice.m4a", "voice.json", "word_timings.json"]
     gone = {"script": ["script.json"] + voice_files, "voice": voice_files, "video": []}[mode] + ["video.mp4"]
+    if mode in ("script", "voice") and (folder / "producer_voice.json").exists():  # Producer-made voice: a redo makes a new one
+        gone += [f"my_voice.{e}" for e in ("mp3", "wav", "m4a")] + ["producer_voice.json"]
     for name in gone:
         (folder / name).unlink(missing_ok=True)
 

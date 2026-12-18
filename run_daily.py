@@ -98,6 +98,15 @@ def make_one(pick: dict, date: str, folder: pathlib.Path, stop_after: str, mock:
         return {**result, "status": "script ready", "problems": notes}
 
     mine = next((folder / f"my_voice.{e}" for e in ("mp3", "wav", "m4a") if (folder / f"my_voice.{e}").exists()), None)
+    if not mine and not mock and os.environ.get("VOICE_SOURCE", "producer") == "producer":
+        # The API voice is not as good as ElevenLabs Producer, so Producer is driven through the browser (your logged-in session).
+        try:
+            import voice_producer
+            log(f"  [{t}] making the voice in ElevenLabs Producer (browser)")
+            mine = voice_producer.make(script, folder, log)
+        except Exception as exc:  # a video is still delivered, with the API voice, and the note says so
+            log(f"  [{t}] Producer voice failed ({exc}); falling back to the API voice")
+            notes.append(f"Producer voice failed ({exc}); used the API voice instead")
     log(f"  [{t}] using YOUR voice file {mine.name} (from ElevenLabs Producer)" if mine else f"  [{t}] making the voice-over first")
     audio = voice.synthesize(script, folder, keep=reuse)
     log(f"  [{t}] voice ready: {audio.name}")

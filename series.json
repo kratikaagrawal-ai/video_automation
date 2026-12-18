@@ -38,7 +38,7 @@
     {
       "day": 4,
       "topic": "Volume",
-      "status": "pending",
+      "status": "made",
       "lesson": {
         "goal": "Volume is how many shares changed hands; it shows how many people are behind a move.",
         "example": "A price move with big volume versus the same move on tiny volume, like a loud crowd versus two people.",
