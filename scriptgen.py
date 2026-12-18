@@ -100,6 +100,16 @@ Angle: {angle}
   The only other brackets allowed are the voice-effect tags: [pause] [short pause] [long pause] [sighs] [breathes] [softly] [whispers] [laughs softly] [thoughtful].
 - No emojis, no hashtags, no stage directions in the narration.
 
+=== FRESHNESS AND FACT SAFETY (old or wrong facts cause public backlash) ===
+- Use ONLY facts that are in the SOURCE or CROSS-CHECK lines, or plain textbook definitions. NEVER state a current rate, price, index level,
+  tax slab, limit, fee or rule from memory (repo rate, STT, SEBI limits, GST slabs ...). If it is not in the SOURCE, leave it out or make it a
+  hypothetical introduced with "मान लीजिए".
+- News and trending: say WHEN it happened exactly as the Published date says: "आज" only if Published is today's date, "कल" if yesterday,
+  otherwise the weekday and date. Name the publisher in the trigger scene ("आरबीआई के मुताबिक", "... की रिपोर्ट के मुताबिक").
+- If a CROSS-CHECK headline gives a different number from the SOURCE, do not use that number at all.
+- Never present a rumour, leak, prediction or "सूत्रों के मुताबिक" claim as fact. Never say "अभी" or "फिलहाल" about anything you cannot see in the SOURCE.
+- Teaching reels: teach timeless principles; use wording like "आम तौर पर" instead of a hard current rule or number, unless it is in the SOURCE.
+
 === HUMAN VOICE (the text-to-speech model rushes and sounds robotic unless the TEXT slows it down; write for the ear, not the eye) ===
 - Write the way a friend TALKS, not the way a script reads: half-sentences, small self-corrections ("पैसे... नहीं, मेहनत की कमाई"),
   and the odd filler used sparingly (max 2 per scene): "देखिए,", "मतलब,", "सुनिए,", "अच्छा,", "है न?". Never announcer tone.
@@ -230,8 +240,11 @@ def _source_block(pick: dict) -> str:
     s = pick.get("source")
     if not s:
         return _refs_block(pick)
-    return (f'SOURCE (the ONLY facts you may use; copy numbers exactly):\nHeadline: {s["title"]}\nPublisher: {s["source"]}\n'
-            f'Published: {str(s.get("published", ""))[:10]}\nNotes: {s.get("summary", "")}\n') + _refs_block(pick)
+    import verify
+    today = f'Today: {pick["_today"]}\n' if pick.get("_today") else ""
+    return (f'SOURCE (the ONLY facts you may use; copy numbers exactly):\n{today}Headline: {s["title"]}\nPublisher: {s["source"]}\n'
+            f'Published: {str(s.get("published", ""))[:16]} UTC\nNotes: {s.get("summary", "")}\n'
+            + verify.corroboration_block(pick)) + _refs_block(pick)
 
 
 def _lesson_block(ser: dict | None) -> str:
@@ -400,6 +413,7 @@ def _ask_script(prompt: str) -> dict:
 
 
 def generate(pick: dict, date: str) -> dict:
+    pick = dict(pick, _today=date)
     t = pick["type"]
     ser = pick.get("series")
     spoken, shown = config.CTA_KEYWORDS[t]

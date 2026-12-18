@@ -45,8 +45,25 @@ def strip_tags(text: str) -> str:
     return TAG.sub("", text or "")
 
 
+def _sep(script: dict, i: int) -> str:
+    """What is spoken between scene i and scene i+1 in ONE take. The script's pause_after becomes a real breath the voice
+    performs (a voice effect tag), so a single flowing take still has its pauses and no scene sounds stitched on."""
+    sc, n = script["scenes"][i], len(script["scenes"])
+    if i >= n - 1:
+        return ""
+    p = scene_pause(sc, i, n)
+    if p >= 0.7:
+        return " [long pause] "
+    if p >= 0.45:
+        return " [pause] "
+    if p >= 0.28:
+        return " [short pause] "
+    return " "
+
+
 def narration(script: dict) -> str:
-    return " ".join(sc["narration"].strip() for sc in script["scenes"])
+    sc = script["scenes"]
+    return "".join(s["narration"].strip() + _sep(script, i) for i, s in enumerate(sc))
 
 
 def narration_hash(script: dict) -> str:
@@ -133,7 +150,7 @@ def synthesize(script: dict, folder: pathlib.Path, keep: bool = False) -> pathli
     key, voice = os.environ.get("ELEVENLABS_API_KEY"), os.environ.get("ELEVENLABS_VOICE_ID")
     if key and voice:
         try:
-            if os.environ.get("VC_VOICE_MODE", "scene") == "scene":
+            if os.environ.get("VC_VOICE_MODE", "single") == "scene":
                 try:
                     words = _eleven_scenes(script, out, key, voice)
                 except Exception as exc:
@@ -159,6 +176,8 @@ def _eleven_audio(script: dict, out: pathlib.Path, key: str, voice: str) -> dict
     body = {"text": text, "model_id": config.ELEVEN_MODEL,
             "voice_settings": voice_settings(),
             "apply_text_normalization": "auto"}
+    if os.environ.get("ELEVEN_SEED", "").strip():
+        body["seed"] = int(os.environ["ELEVEN_SEED"])  # same seed = a more repeatable voice between takes
     headers = {"xi-api-key": key, "Content-Type": "application/json"}
     last = ""
     for attempt in range(4):
@@ -309,7 +328,7 @@ def _word_times(script: dict, al: dict | None) -> dict | None:
             a, b = base + m.start(), base + m.end() - 1
             words.append([round(t0[a], 3), round(max(t1[b], t0[a] + 0.05), 3)])
         result[str(i)] = words
-        base += len(raw) + 1  # the single space between scenes
+        base += len(raw) + len(_sep(script, i))  # whatever is spoken between scenes (a space or a pause tag)
     return result
 
 

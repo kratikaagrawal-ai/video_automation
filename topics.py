@@ -10,7 +10,7 @@ You plan three short vertical finance reels (Instagram/YouTube Shorts) for {bran
 Indian finance-education brand. Audience: Indian beginners, Hindi/Hinglish. Education only,
 never investment advice.
 
-Today is {date}. Candidate items found today (index, kind, source, title):
+Today is {date}. Candidate items found today (index, kind, source, how old, title):
 {candidates}
 
 {teaching_rule}
@@ -25,6 +25,9 @@ Pick exactly three reels:
 
 Rules: no named stock "buy/sell" angles, no predictions, no return promises. Exciting is fine,
 misleading is not. Do not use the same story for news and trending.
+FRESHNESS: a reel about old news causes public backlash. Prefer items under 24 hours old and NEVER pick one older
+than 36 hours. Prefer stories confirmed by an official source (RBI, SEBI, NSE, BSE, PIB) or reported by several
+publishers; avoid rumours, "sources say", leaks and predictions. The picks are fact-checked again in code afterwards.
 
 Reply with ONE JSON object only:
 {{"picks":[
@@ -41,7 +44,7 @@ def select(candidates: list[dict], date: str, day: int | None = None) -> list[di
                 f'"{s["series"]}" and its topic is "{s["topic"]}". Use exactly that topic.')
     else:
         rule = 'The "teaching" topic is your choice: one basic concept a beginner should learn.'
-    lines = "\n".join(f'{c["index"]}. [{c["kind"]}] {c["source"]}: {c["title"]}' for c in candidates)
+    lines = "\n".join(f'{c["index"]}. [{c["kind"]}] {c["source"]} ({c.get("age_hours", "?")}h old): {c["title"]}' for c in candidates)
     data = llm.ask_json(PROMPT.format(brand="MySamriddhi", date=date, candidates=lines or "(none found)",
                                       teaching_rule=rule))
     picks = {p["type"]: p for p in data.get("picks", [])}

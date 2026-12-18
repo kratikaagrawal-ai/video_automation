@@ -45,7 +45,7 @@ def _when(s: str | None) -> str:
     try:
         d = email.utils.parsedate_to_datetime(s).astimezone(dt.timezone.utc)
     except (TypeError, ValueError):
-        d = dt.datetime.now(dt.timezone.utc)
+        return ""  # unknown time: never pretend it is new (the story is dropped below)
     return d.isoformat()
 
 
@@ -107,7 +107,22 @@ def collect(limit: int = 45) -> list[dict]:
         if key and key not in seen:
             seen.add(key)
             uniq.append(it)
-    uniq = uniq[:limit]
+    now = dt.datetime.now(dt.timezone.utc)
+    fresh, dropped = [], 0
+    for it in uniq:
+        try:
+            age = (now - dt.datetime.fromisoformat(it["published"])).total_seconds() / 3600
+        except ValueError:  # no readable publish time
+            dropped += 1
+            continue
+        if age > 48:  # hard stop here; verify.py applies the stricter 36 h rule to the chosen story
+            dropped += 1
+            continue
+        it["age_hours"] = round(age, 1)
+        fresh.append(it)
+    if dropped:
+        print(f"  research: dropped {dropped} item(s) that were undated or older than 48 hours")
+    uniq = fresh[:limit]
     for i, it in enumerate(uniq):
         it["index"] = i
     if failed:
