@@ -24,9 +24,9 @@ import voice
 
 # Which rules apply to which video type. Everything else is shared.
 PROFILES = {
-    "teaching": dict(length=(40, 110), safe="warn", hook=False, series=True, cta=True, disclaimer="hi"),
-    "news": dict(length=(40, 100), safe="warn", hook=False, series=False, cta=True, disclaimer="hi"),
-    "trending": dict(length=(40, 100), safe="warn", hook=False, series=False, cta=True, disclaimer="hi"),
+    "teaching": dict(length=(55, 105), safe="warn", hook=False, series=True, cta=True, disclaimer="hi"),
+    "news": dict(length=(55, 105), safe="warn", hook=False, series=False, cta=True, disclaimer="hi"),
+    "trending": dict(length=(55, 105), safe="warn", hook=False, series=False, cta=True, disclaimer="hi"),
     "reel": dict(length=(30, 45), safe="alert", hook=True, series=False, cta=False, disclaimer="en"),
 }
 

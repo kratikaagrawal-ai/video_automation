@@ -89,11 +89,16 @@ def make_one(pick: dict, date: str, folder: pathlib.Path, stop_after: str, mock:
         src_line = f"Source: {src.get('source', '')}, {when}\n\n"
     (folder / "caption.txt").write_text(script.get("caption", "") + "\n\n" + src_line + " ".join(script.get("hashtags", [])),
                                         encoding="utf-8")
+    # The same words, ready to paste into ElevenLabs (Text to Speech or Producer): one scene per paragraph, pause tags in place.
+    # Make the voice there, export it, save it in THIS folder as my_voice.mp3, then run the same command again.
+    (folder / "elevenlabs_script.txt").write_text(
+        "\n\n".join(sc["narration"].strip() for sc in script["scenes"]) + "\n", encoding="utf-8")
     notes = list(script.get("notes") or [])
     if stop_after == "scripts":
         return {**result, "status": "script ready", "problems": notes}
 
-    log(f"  [{t}] making the voice-over first")
+    mine = next((folder / f"my_voice.{e}" for e in ("mp3", "wav", "m4a") if (folder / f"my_voice.{e}").exists()), None)
+    log(f"  [{t}] using YOUR voice file {mine.name} (from ElevenLabs Producer)" if mine else f"  [{t}] making the voice-over first")
     audio = voice.synthesize(script, folder, keep=reuse)
     log(f"  [{t}] voice ready: {audio.name}")
     if stop_after == "voice":

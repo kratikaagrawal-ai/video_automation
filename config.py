@@ -41,4 +41,4 @@ DISCLAIMER_HI = "यह शैक्षणिक सामग्री है �
 W, H = 1080, 1920
 FPS = 30
 END_CARD_SECONDS = 3.5
-TARGET_SECONDS = (40, 110)  # warn outside this range
+TARGET_SECONDS = (55, 105)  # warn outside this range

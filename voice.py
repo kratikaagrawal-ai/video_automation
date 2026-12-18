@@ -28,7 +28,7 @@ def voice_settings() -> dict:
     (v3 takes 0.0 Creative / 0.5 Natural / 1.0 Robust), ELEVEN_STYLE (0-1)."""
     s = {"stability": float(os.environ.get("ELEVEN_STABILITY", "0.5")), "similarity_boost": 0.8,
          "style": float(os.environ.get("ELEVEN_STYLE", "0.45")), "use_speaker_boost": True}
-    sp = os.environ.get("ELEVEN_SPEED", "0.9").strip()
+    sp = os.environ.get("ELEVEN_SPEED", "0.85").strip()
     if sp:
         s["speed"] = float(sp)
     return s
@@ -339,7 +339,7 @@ def _edge_audio(script: dict, out: pathlib.Path) -> pathlib.Path:
     import asyncio
     import edge_tts
     voice = os.environ.get("EDGE_VOICE", "hi-IN-SwaraNeural")  # female; male: hi-IN-MadhurNeural
-    rate = os.environ.get("EDGE_RATE", "-4%")
+    rate = os.environ.get("EDGE_RATE", "-10%")
     folder = out.parent
     parts = []
 

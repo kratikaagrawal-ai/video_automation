@@ -24,10 +24,11 @@ KINDS = ("hook", "points", "steps", "flow", "warning", "cta")
 MOODS = ("happy", "excited", "worried", "sad", "calm", "serious")
 VISUAL_KEYS = ("chart", "anatomy", "compare", "table", "big", "notification", "calendar", "icons", "character", "clock", "crowd", "phone")
 
-# words = total narration length; scenes = allowed scene count; secs = about how long the video runs (voice now speaks slower, ~2.1 words/s)
-LENGTH = {"teaching": dict(words=(130, 180), scenes=(8, 10), secs="55-70"),
-          "news": dict(words=(105, 150), scenes=(7, 9), secs="45-60"),
-          "trending": dict(words=(105, 150), scenes=(7, 9), secs="45-60")}
+# words = total narration length; scenes = allowed scene count; secs = about how long the video runs.
+# The voice is slow and human (~2 words/s plus real pauses), so 120-165 words = about 65-90 seconds.
+LENGTH = {"teaching": dict(words=(120, 165), scenes=(8, 11), secs="65-90"),
+          "news": dict(words=(120, 165), scenes=(8, 11), secs="65-90"),
+          "trending": dict(words=(120, 165), scenes=(8, 11), secs="65-90")}
 
 ARC_NEWS = (
     "THE STORY ARC (this is what top Hindi finance reels do; follow the beats in order, one scene per beat, 7-9 scenes):\n"
@@ -110,6 +111,12 @@ Angle: {angle}
 - Never present a rumour, leak, prediction or "सूत्रों के मुताबिक" claim as fact. Never say "अभी" or "फिलहाल" about anything you cannot see in the SOURCE.
 - Teaching reels: teach timeless principles; use wording like "आम तौर पर" instead of a hard current rule or number, unless it is in the SOURCE.
 
+=== PACE AND LENGTH (this reel runs {secs} seconds: slow, calm and clear, never rushed) ===
+- Total narration {words_lo}-{words_hi} words in 8-11 scenes, about 12-20 words per scene. The voice speaks slowly with real pauses, so this fills {secs} seconds.
+- NEVER cram. Give each idea room: one idea per scene, then a beat of silence. If you have too much, cut an idea; do not speed up or shorten the pauses.
+- Use the extra time for understanding, not filler: a small everyday example, one "common mistake" beat, and a one-line recap before the call to action.
+- Viewers hear this once, on a phone, while scrolling: say the key point twice in different words (once plainly, once with the example).
+
 === HUMAN VOICE (the text-to-speech model rushes and sounds robotic unless the TEXT slows it down; write for the ear, not the eye) ===
 - Write the way a friend TALKS, not the way a script reads: half-sentences, small self-corrections ("पैसे... नहीं, मेहनत की कमाई"),
   and the odd filler used sparingly (max 2 per scene): "देखिए,", "मतलब,", "सुनिए,", "अच्छा,", "है न?". Never announcer tone.
@@ -119,6 +126,11 @@ Angle: {angle}
   before the twist or the lesson; [sighs] or [breathes] when the protagonist worries; [softly] or [whispers] for the one secret-like line;
   [laughs softly] for one light moment. Max TWO effect tags per scene, max SIX per reel, never two tags back to back,
   none in the hook's first sentence, none in the CTA. Write the tag in the middle of the sentence flow, e.g. "और फिर... [short pause] खाता खाली।"
+- LITTLE HUMAN MOMENTS (this is what makes it sound alive): in most scenes add ONE tiny listener-aware touch, in Devanagari, never Latin letters:
+  a quick check-in question ("समझ रहे हैं?", "है न?", "सही कहा न?", "सोचिए ज़रा..."), a soft thinking sound ("हम्म...", "अच्छा...", "तो...", "मतलब..."),
+  or a small reaction ("अरे वाह!", "ओह...", "यही तो असली बात है।"). Max ONE per scene, about 6-8 per reel, never the same one twice in a row,
+  none in the CTA. Follow a question with "…" or [short pause] so the viewer has a beat to answer in their head.
+- Between big ideas leave a breath: end the sentence, then [short pause] or [breathes]. Inside a long sentence, break it with "," or "…" at the natural turn.
 - Numbers are spoken slowly: in words, with "…" before them. If a scene feels packed, CUT words; never squeeze more in.
 - Read it aloud in your head at a relaxed pace: if you run out of breath, add a break or split the sentence.
 
