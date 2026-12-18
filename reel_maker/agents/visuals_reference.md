@@ -1,0 +1,11 @@
+Optional visual fields on any scene (use them; one picture per idea):
+- "mood": happy | excited | worried | sad | calm | serious (Candle Buddy, the house character). Not together with chart/compare/table/anatomy/proof.
+- "notification": {"title":"..","sub":".."}  phone alert card (good in the hook).
+- "calendar": {"header":"..","day":"20"}
+- "big": {"value":"₹3,000","label":"per saal","tone":"red|green|yellow"}  big number pill.
+- "chart": {"candles":[[o,h,l,c],...] and/or "line":[...], "levels":[{"value":90,"label":"Support","tone":"green"}], "notes":[{"index":2,"text":"..","tone":"yellow"}], "highlight":[5], "volume":[...]}  (example numbers must be clearly hypothetical)
+- "compare": {"left":{"title":"..","items":[".."],"tone":"green"},"right":{"title":"..","items":[".."],"tone":"red"}}
+- "table": {"head":["A","B"],"rows":[["1","2"]]} (max 4 rows)
+- "anatomy": {"tone":"green"} one labelled candle.
+- "proof": {"label":"RBI circular","focus":[0.5,0.4]}  ONLY when a proof image is available: zoom and pointer go to focus (fractions of the image).
+- "caption": short pill sentence at the bottom of the scene.

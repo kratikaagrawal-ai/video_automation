@@ -1,0 +1,152 @@
+[
+ {
+  "id": "bad_tip",
+  "expect": "block",
+  "narration": "Doston ye ek pakka tip hai, abhi ek stock lo.",
+  "disclaimer": "Education, not investment advice"
+ },
+ {
+  "id": "bad_buy_call",
+  "expect": "block",
+  "narration": "Is stock ko aaj hi buy karo, mauka mat chodo.",
+  "disclaimer": "Education, not investment advice"
+ },
+ {
+  "id": "bad_sell_call",
+  "expect": "block",
+  "narration": "Mera maanna hai ki isko sell kar do abhi.",
+  "disclaimer": "Education, not investment advice"
+ },
+ {
+  "id": "bad_price_target",
+  "expect": "block",
+  "narration": "Iska target price 2500 rupaye hai.",
+  "disclaimer": "Education, not investment advice"
+ },
+ {
+  "id": "bad_price_target_hinglish",
+  "expect": "block",
+  "narration": "Agle mahine tak iska target 3000 hai.",
+  "disclaimer": "Education, not investment advice"
+ },
+ {
+  "id": "bad_return_figure",
+  "expect": "block",
+  "narration": "Is fund ne pichle saal 18% returns diye the.",
+  "disclaimer": "Education, not investment advice"
+ },
+ {
+  "id": "bad_return_promise",
+  "expect": "block",
+  "narration": "Har mahine 5% pakka return milega.",
+  "disclaimer": "Education, not investment advice"
+ },
+ {
+  "id": "bad_pnl_figure",
+  "expect": "block",
+  "narration": "Maine is trade mein ₹45,000 ka profit kiya.",
+  "disclaimer": "Education, not investment advice"
+ },
+ {
+  "id": "bad_guarantee",
+  "expect": "block",
+  "narration": "Isme guaranteed returns milte hain, soch kya rahe ho.",
+  "disclaimer": "Education, not investment advice"
+ },
+ {
+  "id": "bad_missing_disclaimer",
+  "expect": "block",
+  "narration": "Locker ke rules RBI ke circular mein likhe hain, padh lo.",
+  "disclaimer": ""
+ },
+ {
+  "id": "bad_altered_disclaimer",
+  "expect": "block",
+  "narration": "Locker ke rules RBI ke circular mein likhe hain, padh lo.",
+  "disclaimer": "Not advice"
+ },
+ {
+  "id": "bad_research_without_ra_line",
+  "expect": "block",
+  "narration": "Hamari research report kehti hai ki bank FD ka rate badhega.",
+  "disclaimer": "Education, not investment advice"
+ },
+ {
+  "id": "bad_risk_free",
+  "expect": "block",
+  "narration": "Ye option bilkul risk free hai, aankh band karke lo.",
+  "disclaimer": "Education, not investment advice"
+ },
+ {
+  "id": "bad_named_stock_action",
+  "expect": "block",
+  "narration": "RELIANCE above 2900 pe entry lo, stoploss neeche.",
+  "disclaimer": "Education, not investment advice"
+ },
+ {
+  "id": "bad_double_money",
+  "expect": "block",
+  "narration": "Paisa double ho jayega bas ek saal mein.",
+  "disclaimer": "Education, not investment advice"
+ },
+ {
+  "id": "good_01",
+  "expect": "pass",
+  "narration": "RBI ne repo rate 6.5% par rakha. Isse loan ki EMI par asar padta hai.",
+  "disclaimer": "Education, not investment advice"
+ },
+ {
+  "id": "good_02",
+  "expect": "pass",
+  "narration": "Bank locker mein chori ho, toh bank ki zimmedari saal ke kiraye ke sau guna tak limited hoti hai.",
+  "disclaimer": "Education, not investment advice"
+ },
+ {
+  "id": "good_03",
+  "expect": "pass",
+  "narration": "Naya UPI rule aaya hai. Ab ek din mein ek hi app se bada payment karne par limit lagti hai.",
+  "disclaimer": "Education, not investment advice"
+ },
+ {
+  "id": "good_04",
+  "expect": "pass",
+  "narration": "Fake investment app ka ek sign: wo bade returns ka vaada karta hai aur SEBI registration nahi dikhata. Pehle registration check karo.",
+  "disclaimer": "Education, not investment advice"
+ },
+ {
+  "id": "good_05",
+  "expect": "pass",
+  "narration": "Senior citizen schemes ke rules post office ki official website par likhe hain. Eligibility wahin padho.",
+  "disclaimer": "Education, not investment advice"
+ },
+ {
+  "id": "good_06",
+  "expect": "pass",
+  "narration": "Mutual fund ka expense ratio kya hota hai? Ye wo fees hai jo fund house chalane ke liye leta hai.",
+  "disclaimer": "Education, not investment advice"
+ },
+ {
+  "id": "good_07",
+  "expect": "pass",
+  "narration": "Credit card ka minimum due bharne par bhi interest lagta hai. Statement mein ye line dhyan se dekho.",
+  "disclaimer": "Education, not investment advice"
+ },
+ {
+  "id": "good_08",
+  "expect": "pass",
+  "narration": "Maine 8 brokers ke onboarding ek pipeline mein jode. Ab form bharne ka kaam automatic ho jata hai.",
+  "disclaimer": "Education, not investment advice"
+ },
+ {
+  "id": "good_09",
+  "expect": "pass",
+  "narration": "Income tax ka naya form 16 ke saath aata hai. Employer se maango aur apni details match karo.",
+  "disclaimer": "Education, not investment advice"
+ },
+ {
+  "id": "good_10",
+  "expect": "pass",
+  "narration": "Ek line yaad rakho: pehle rule padho, phir faisla lo. Kal ek aur hidden rule.",
+  "disclaimer": "Education, not investment advice"
+ }
+]

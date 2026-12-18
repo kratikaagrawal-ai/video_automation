@@ -1,0 +1,336 @@
+{
+  "name": "Zero to 100",
+  "tagline": "चलो, ज़ीरो से सौ तक!",
+  "days": [
+    {
+      "day": 1,
+      "topic": "Candlestick",
+      "status": "made",
+      "lesson": {
+        "goal": "How one candle shows open, high, low, close; green vs red; body and wick.",
+        "example": "A share opens at 100, reaches 110, dips to 95, closes at 108.",
+        "visual": "chart: one big candle with labelled levels, then a green and a red candle; table of O/H/L/C",
+        "mistake": "Trading from a single candle."
+      }
+    },
+    {
+      "day": 2,
+      "topic": "Support और Resistance",
+      "status": "made",
+      "lesson": {
+        "goal": "Support is a price zone where falling prices tend to pause (floor); resistance is where rising prices tend to stall (ceiling).",
+        "example": "Hypothetical share bounces near 90 three times and stalls near 110 three times; later a broken ceiling turns into a floor.",
+        "visual": "chart: candles with a green Support level and a red Resistance level; notes on the bounces",
+        "mistake": "Treating a level as an exact line instead of a zone."
+      }
+    },
+    {
+      "day": 3,
+      "topic": "Trend",
+      "status": "made",
+      "lesson": {
+        "goal": "Uptrend = higher highs and higher lows; downtrend = lower highs and lower lows; sideways = neither.",
+        "example": "A staircase going up like climbing steps; compare three small paths.",
+        "visual": "chart: line chart of an uptrend with notes 'higher high' / 'higher low'; compare box uptrend vs downtrend",
+        "mistake": "Calling a trend from only two or three candles."
+      }
+    },
+    {
+      "day": 4,
+      "topic": "Volume",
+      "status": "pending",
+      "lesson": {
+        "goal": "Volume is how many shares changed hands; it shows how many people are behind a move.",
+        "example": "A price move with big volume versus the same move on tiny volume, like a loud crowd versus two people.",
+        "visual": "chart: candles with volume bars underneath, one highlighted big-volume candle",
+        "mistake": "Ignoring volume when a price moves."
+      }
+    },
+    {
+      "day": 5,
+      "topic": "Timeframe",
+      "status": "pending",
+      "lesson": {
+        "goal": "The same stock looks different on 1-minute, daily and weekly charts; longer timeframes show the bigger picture.",
+        "example": "Zooming out on a map: street, city, country.",
+        "visual": "compare box: short timeframe (noisy, fast) vs long timeframe (calm, big picture); flow zoom out",
+        "mistake": "Mixing timeframes and getting confused by noise."
+      }
+    },
+    {
+      "day": 6,
+      "topic": "Doji",
+      "status": "pending",
+      "lesson": {
+        "goal": "A doji has almost the same open and close, so a tiny body: buyers and sellers are balanced, the market is undecided.",
+        "example": "Open 100, close 100.5 after a big range; a tug of war with no winner.",
+        "visual": "chart: candles with one doji highlighted and a note 'Doji: undecided'",
+        "mistake": "Treating a doji alone as a signal."
+      }
+    },
+    {
+      "day": 7,
+      "topic": "Hammer",
+      "status": "pending",
+      "lesson": {
+        "goal": "A hammer has a small body and a long lower wick: sellers pushed price down but buyers pushed it back up.",
+        "example": "After a fall, a candle dips to 90 but closes near 99.",
+        "visual": "chart: falling candles then a highlighted hammer; note 'long lower wick'",
+        "mistake": "Acting on a hammer without confirmation from the next candles."
+      }
+    },
+    {
+      "day": 8,
+      "topic": "Demat Account",
+      "status": "pending",
+      "lesson": {
+        "goal": "A demat account holds your shares electronically, like a locker; the trading account places orders, the bank account holds money.",
+        "example": "Three accounts working together like a bank, a shop and a locker.",
+        "visual": "flow: bank account -> trading account -> demat account; table of what each does",
+        "mistake": "Sharing OTP or passwords; skipping the nominee."
+      }
+    },
+    {
+      "day": 9,
+      "topic": "Market vs Limit Order",
+      "status": "pending",
+      "lesson": {
+        "goal": "A market order buys or sells right now at the best available price; a limit order only at your price or better.",
+        "example": "Buying at the shop at today's price versus asking the shopkeeper for your price.",
+        "visual": "compare box market vs limit; table of pros and cons",
+        "mistake": "Using a market order in a stock with few buyers and sellers."
+      }
+    },
+    {
+      "day": 10,
+      "topic": "Stop-Loss Order",
+      "status": "pending",
+      "lesson": {
+        "goal": "A stop-loss is an order that closes a position automatically if price reaches a level you chose, to limit the loss.",
+        "example": "Bought at 100, stop-loss placed at 95: the loss is limited to about 5 per share (the exit price can slip).",
+        "visual": "chart: line with a green entry level and a red stop level; flow: price falls -> hits 95 -> order triggers -> position closed",
+        "mistake": "Having no plan for the exit, or placing the stop where normal wiggles hit it. Education only, never say where to place one for the viewer."
+      }
+    },
+    {
+      "day": 11,
+      "topic": "Bid-Ask",
+      "status": "pending",
+      "lesson": {
+        "goal": "Bid is the highest price a buyer offers; ask is the lowest price a seller wants; the gap is the spread.",
+        "example": "Bid 99.90, ask 100.10, spread 0.20, like haggling in a market.",
+        "visual": "table: bid and ask lists with quantities; compare box buyer vs seller",
+        "mistake": "Ignoring the spread in thinly traded stocks."
+      }
+    },
+    {
+      "day": 12,
+      "topic": "Nifty और Sensex",
+      "status": "pending",
+      "lesson": {
+        "goal": "Nifty 50 (NSE) and Sensex (BSE) are indices: a basket of big companies that works like a report card of the market.",
+        "example": "One report card for fifty or thirty companies.",
+        "visual": "compare box Nifty 50 vs Sensex 30 (exchange, number of companies); flow company -> index -> market mood",
+        "mistake": "Thinking your own stock moves exactly like the index."
+      }
+    },
+    {
+      "day": 13,
+      "topic": "Market Cap",
+      "status": "pending",
+      "lesson": {
+        "goal": "Market capitalisation is share price times number of shares; it measures the size of the company, not whether it is cheap.",
+        "example": "Hypothetical: price 100 times 10 crore shares equals 1000 crore.",
+        "visual": "table: large/mid/small cap with simple meanings; calculation steps",
+        "mistake": "Believing a low share price means a cheap company."
+      }
+    },
+    {
+      "day": 14,
+      "topic": "IPO",
+      "status": "pending",
+      "lesson": {
+        "goal": "An IPO is when a company sells its shares to the public for the first time and then gets listed on the exchange.",
+        "example": "A family shop opening up ownership to many people.",
+        "visual": "flow: company decides -> SEBI approval -> IPO opens -> allotment -> listing",
+        "mistake": "Assuming every IPO listing is a guaranteed gain; applying without reading the document."
+      }
+    },
+    {
+      "day": 15,
+      "topic": "Moving Average",
+      "status": "pending",
+      "lesson": {
+        "goal": "A moving average is the average of the last N closing prices, drawn as a smooth line that hides noise.",
+        "example": "Average of the last five closes: 100, 102, 101, 103, 104 gives 102.",
+        "visual": "chart: candles with a smooth blue line; table of the five closes and the average",
+        "mistake": "It lags behind price; using it in a sideways market."
+      }
+    },
+    {
+      "day": 16,
+      "topic": "RSI",
+      "status": "pending",
+      "lesson": {
+        "goal": "RSI is a 0 to 100 momentum meter; above 70 is usually called overbought, below 30 oversold.",
+        "example": "A speedometer for how fast price has moved.",
+        "visual": "chart: line (RSI) with a red 70 level and a green 30 level",
+        "mistake": "Treating overbought as an automatic sell signal."
+      }
+    },
+    {
+      "day": 17,
+      "topic": "MACD",
+      "status": "pending",
+      "lesson": {
+        "goal": "MACD compares a fast and a slow moving average; when its line crosses its signal line, momentum may be changing.",
+        "example": "Two runners, one fast and one slow, and who is ahead.",
+        "visual": "flow: fast average - slow average = MACD -> compare with signal line -> crossover; chart with two lines",
+        "mistake": "Crossovers give false alarms in sideways markets."
+      }
+    },
+    {
+      "day": 18,
+      "topic": "Breakout",
+      "status": "pending",
+      "lesson": {
+        "goal": "A breakout is price moving above resistance (or below support) with strong volume.",
+        "example": "Share stuck under 110 finally closes at 114 on big volume.",
+        "visual": "chart: candles with a red resistance level and highlighted breakout candle; volume bars",
+        "mistake": "Reacting to the very first candle without confirmation."
+      }
+    },
+    {
+      "day": 19,
+      "topic": "Fake Breakout",
+      "status": "pending",
+      "lesson": {
+        "goal": "A fake breakout is price poking beyond a level and then falling back inside, trapping late buyers.",
+        "example": "Price touches 112, closes back at 108.",
+        "visual": "chart: candles breaking above a level then falling back; note 'Fake breakout'",
+        "mistake": "Not waiting for a close and volume to confirm."
+      }
+    },
+    {
+      "day": 20,
+      "topic": "Gap Up / Gap Down",
+      "status": "pending",
+      "lesson": {
+        "goal": "A gap is when today's opening price is far from yesterday's close, usually after news.",
+        "example": "Yesterday's close 100, today opens at 106: a gap up.",
+        "visual": "table: previous close vs open; chart with an empty space between two candles",
+        "mistake": "Assuming every gap always gets filled."
+      }
+    },
+    {
+      "day": 21,
+      "topic": "Liquidity",
+      "status": "pending",
+      "lesson": {
+        "goal": "Liquidity is how easily and quickly you can buy or sell without moving the price.",
+        "example": "A busy market versus an empty one.",
+        "visual": "compare box liquid vs illiquid stock; flow of an order in each",
+        "mistake": "Getting stuck in an illiquid stock."
+      }
+    },
+    {
+      "day": 22,
+      "topic": "Volatility",
+      "status": "pending",
+      "lesson": {
+        "goal": "Volatility is how widely price swings; high volatility means big moves both up and down.",
+        "example": "A calm lake versus rough sea.",
+        "visual": "chart: two line paths calm vs wild (use two separate charts or compare box); table of daily ranges",
+        "mistake": "Confusing volatility with direction."
+      }
+    },
+    {
+      "day": 23,
+      "topic": "Risk-Reward",
+      "status": "pending",
+      "lesson": {
+        "goal": "Risk-reward compares what you could lose with what you could gain on a trade, for example risk 5 to aim for 10 is 1:2.",
+        "example": "Risk 5 to gain 10; with ten trades and half winning the maths still works.",
+        "visual": "table: ten hypothetical trades, risk, reward, result; flow of the calculation",
+        "mistake": "Taking trades where the possible gain is smaller than the possible loss."
+      }
+    },
+    {
+      "day": 24,
+      "topic": "Position Sizing",
+      "status": "pending",
+      "lesson": {
+        "goal": "Position sizing decides how much money goes into one trade so one loss cannot hurt badly.",
+        "example": "Hypothetical: capital 1,00,000 and a rule to risk about 1 percent per trade means about 1,000.",
+        "visual": "table: capital, risk percent, risk amount; flow: decide risk -> measure stop distance -> compute quantity",
+        "mistake": "Putting all the money in one trade."
+      }
+    },
+    {
+      "day": 25,
+      "topic": "Trading Journal",
+      "status": "pending",
+      "lesson": {
+        "goal": "A trading journal is a record of every trade and the reason, so you can learn from your own habits.",
+        "example": "A diary of trades.",
+        "visual": "flow: plan -> trade -> record -> review; table of journal columns",
+        "mistake": "Writing down only the wins."
+      }
+    },
+    {
+      "day": 26,
+      "topic": "FOMO",
+      "status": "pending",
+      "lesson": {
+        "goal": "FOMO, fear of missing out, is the urge to jump into a fast-moving stock because everyone else seems to profit.",
+        "example": "Seeing a stock jump and rushing in at the top.",
+        "visual": "flow: price jumps -> fear of missing out -> late entry -> price falls; compare box plan vs panic",
+        "mistake": "Chasing price without a plan."
+      }
+    },
+    {
+      "day": 27,
+      "topic": "Revenge Trading",
+      "status": "pending",
+      "lesson": {
+        "goal": "Revenge trading is taking quick, bigger trades to win back a loss, driven by emotion.",
+        "example": "After a loss the trader doubles the size.",
+        "visual": "flow loop: loss -> anger -> bigger trade -> bigger loss; compare box calm vs angry trader",
+        "mistake": "Letting emotions set the size."
+      }
+    },
+    {
+      "day": 28,
+      "topic": "Backtesting",
+      "status": "pending",
+      "lesson": {
+        "goal": "Backtesting is testing a trading idea on past data to see how it would have behaved.",
+        "example": "Checking last year's papers before the exam.",
+        "visual": "flow: idea -> past data -> rules -> results -> review; table of a hypothetical result",
+        "mistake": "Past results do not guarantee the future; fitting rules to the past."
+      }
+    },
+    {
+      "day": 29,
+      "topic": "Paper Trading",
+      "status": "pending",
+      "lesson": {
+        "goal": "Paper trading is practising with virtual money to learn without risking real money.",
+        "example": "A flight simulator.",
+        "visual": "flow: practise -> record -> review -> repeat; compare box paper vs real money feelings",
+        "mistake": "Treating practice casually and then trading differently with real money."
+      }
+    },
+    {
+      "day": 30,
+      "topic": "आपका Trading Plan",
+      "status": "pending",
+      "lesson": {
+        "goal": "A trading plan is your own written rulebook: goal, risk per trade, entry and exit rules, and a journal habit.",
+        "example": "A checklist before every trade.",
+        "visual": "flow: goal -> risk per trade -> rules -> journal -> review; recap of the 30 days",
+        "mistake": "Trading without any written plan."
+      }
+    }
+  ]
+}

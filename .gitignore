@@ -1,0 +1,53 @@
+# --- secrets and credentials (never commit) ---
+.env
+.env.*
+!.env.example
+*.env
+.env.bak
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+credentials*.json
+client_secret*.json
+service-account*.json
+token*.json
+secrets.*
+*.secret
+.npmrc
+.netrc
+.aws/
+.ssh/
+.gcloud/
+
+# --- virtual envs and caches ---
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+node_modules/
+
+# --- generated media and run output ---
+output/
+logs/
+*.log
+_scene_*.mp3
+_edge_*.mp3
+voice.mp3
+my_voice.*
+word_timings.json
+voice.json
+
+# --- backups and scratch ---
+_backup_before_upgrade/
+*.bak
+*.tmp
+sed*
+.DS_Store
+.idea/
+.vscode/
